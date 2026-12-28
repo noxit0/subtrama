@@ -48,15 +48,21 @@ export async function getAdicionales() {
   return e.data.items;
 }
 
+export type SeccionInicio = 'manifiesto' | 'marcas' | 'servicios' | 'trabajos' | 'a-medida' | 'como-se-trabaja';
 
-export type SeccionInicio = 'manifiesto' | 'para-quien' | 'paquetes' | 'como-se-trabaja';
-
-// "marcas" era una sección propia; desde octubre de 2026 las marcas van dentro de "para-quien".
-// Se acepta el valor viejo para no romper un inicio.json anterior: se convierte y se quitan repetidas.
+// "para-quien" y "paquetes" eran secciones hasta diciembre de 2026. Se aceptan los valores viejos
+// para no romper un inicio.json anterior: se convierten y se quitan repetidas.
+const VIEJAS: Record<string, SeccionInicio> = { 'para-quien': 'marcas', paquetes: 'servicios' };
 export async function getSeccionesInicio(): Promise<SeccionInicio[]> {
   const [e] = await getCollection('inicio');
-  const tipos = e.data.secciones.map((s) => (s.tipo === 'marcas' ? 'para-quien' : s.tipo));
-  return [...new Set(tipos)];
+  const hayTrabajos = (await getTrabajos()).length > 0;
+  const tipos = e.data.secciones.map((s) => VIEJAS[s.tipo] ?? (s.tipo as SeccionInicio));
+  return [...new Set(tipos)].filter((t) => t !== 'trabajos' || hayTrabajos);
+}
+
+/** Marcas visibles con una imagen de trabajo cargada. Sin ninguna, la sección y su enlace no se muestran. */
+export async function getTrabajos() {
+  return (await getMarcas()).filter((m) => m.trabajo_imagen);
 }
 
 export async function getManifiesto() {

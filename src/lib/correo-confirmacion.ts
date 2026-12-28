@@ -28,7 +28,7 @@ export function confirmacionTexto(d: Datos): string {
     '',
     'Este es un mensaje automático. Si no enviaste una consulta a Subtrama, ignoralo.',
     '',
-    'Subtrama, espacio de marketing digital',
+    'Subtrama, agencia digital',
     'https://subtrama.com.ar',
   ].join('\n');
 }
@@ -36,7 +36,7 @@ export function confirmacionTexto(d: Datos): string {
 export function confirmacionHtml(d: Datos): string {
   const detalle = [
     d.marca && ['Marca o proyecto', esc(d.marca)],
-    d.paqueteNombre && ['Paquete de interés', esc(d.paqueteNombre)],
+    d.paqueteNombre && ['Servicio de interés', esc(d.paqueteNombre)],
     ['Tu mensaje', esc(d.mensaje).replace(/\r?\n/g, '<br />')],
   ].filter(Boolean) as string[][];
 
@@ -115,7 +115,7 @@ export function confirmacionHtml(d: Datos): string {
           </tr>
           <tr>
             <td style="padding:20px 40px 0 40px;font-family:${FUENTE};font-size:13px;line-height:20px;color:#67635C;">
-              Subtrama, espacio de marketing digital<br />
+              Subtrama, agencia digital<br />
               <a href="https://subtrama.com.ar" style="color:#48574E;text-decoration:underline;">subtrama.com.ar</a>${contacto ? `<br />${contacto}` : ''}
             </td>
           </tr>

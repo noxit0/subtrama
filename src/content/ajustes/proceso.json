@@ -2,19 +2,19 @@
   "pasos": [
     {
       "titulo": "Reunión inicial",
-      "texto": "30 minutos para conocer tu marca y tu punto de partida."
+      "texto": "30 minutos para conocer tu marca, tu trabajo y tu punto de partida."
     },
     {
-      "titulo": "Kit de Marca",
-      "texto": "Análisis situacional, estética, pilares y plantillas, al menos 15 días antes de las piezas."
+      "titulo": "Propuesta",
+      "texto": "Definimos qué servicios necesitás, con su alcance y su valor."
     },
     {
-      "titulo": "Ciclo mensual",
-      "texto": "Acordamos el calendario, lo aprobás y publicamos en las fechas previstas."
+      "titulo": "Puesta en marcha",
+      "texto": "Comenzamos por la base: el Kit de Marca en redes, el diseño y la carga inicial en webs y sistemas."
     },
     {
-      "titulo": "Informes",
-      "texto": "Te mostramos qué pasó con cada pieza, con la frecuencia de tu paquete.",
+      "titulo": "Seguimiento",
+      "texto": "Revisamos con vos qué pasó y acordamos los próximos pasos.",
       "enlace_texto": "Ver un informe de ejemplo",
       "enlace_url": "/servicios/informes/"
     }

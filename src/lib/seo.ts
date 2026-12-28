@@ -28,7 +28,7 @@ export function datosBase(site: URL): Json[] {
       '@id': `${origen}/#organizacion`,
       name: 'Subtrama',
       description:
-        'Espacio de marketing digital. Ordenamos, publicamos y medimos el contenido en redes de marcas con oficio e historia.',
+        'Agencia digital en Olavarría y la región: estrategia y marca, contenido, redes y publicidad, páginas web, sistemas, automatización e inteligencia artificial.',
       url: `${origen}/`,
       logo: `${origen}/logos/subtrama-horizontal-positivo.png`,
       image: `${origen}/og.png`,

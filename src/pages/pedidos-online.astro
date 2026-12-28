@@ -1,0 +1,251 @@
+---
+// Página del servicio de pedidos online para locales gastronómicos. La plataforma vive en
+// gastro.subtrama.com.ar (repositorio aparte); su raíz redirige a esta página.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import FeatureList from '../components/FeatureList.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { sitio } from '../data/sitio';
+import { migas, servicioLd } from '../lib/seo';
+import tienda from '../assets/pedidos/tienda.png';
+import producto from '../assets/pedidos/producto.png';
+import cocina from '../assets/pedidos/cocina.png';
+import panel from '../assets/pedidos/panel.png';
+
+const ruta = '/pedidos-online/';
+const descripcion =
+  'Tienda web con la marca de tu local, cobro con Mercado Pago y pedidos en la pantalla de tu cocina. Abono mensual fijo, sin comisión por pedido.';
+const demo = '/contacto/?paquete=pedidos-online';
+const whatsapp = sitio.whatsapp
+  ? `${sitio.whatsapp}?text=${encodeURIComponent('Hola, quiero conocer la plataforma de pedidos online para mi local.')}`
+  : '';
+// Video demo (URL de inserción de YouTube o Vimeo). Mientras esté vacío, se ofrece una demostración en vivo.
+const videoDemo = '';
+
+const pasos = [
+  { titulo: 'Cargamos tu menú y tu marca', texto: 'Productos, fotos, opciones, zonas de envío y horarios. Tu tienda queda en tu propio dominio.' },
+  { titulo: 'Tus clientes piden desde tu web', texto: 'Eligen productos y opciones, y ven el total con el envío antes de confirmar. Sin descargar nada.' },
+  { titulo: 'Cobrás como prefieras', texto: 'Mercado Pago, transferencia al alias con comprobante o pago al recibir. El dinero va directo a tu cuenta.' },
+  { titulo: 'La cocina lo ve al instante', texto: 'El pedido aparece en la pantalla de la cocina. El cliente sigue el estado desde su celular.' },
+];
+const funciones = [
+  { titulo: 'Tu tienda', items: ['Web con tu logo, tus colores y tu dominio', 'Opciones, extras y pizzas mitad y mitad', 'Promociones, cupones y combos', 'Envío por barrio o retiro en el local', 'Seguimiento del pedido en tiempo real'] },
+  { titulo: 'Tus cobros', items: ['Mercado Pago conectado a tu cuenta', 'Transferencia con verificación de comprobante', 'Efectivo o tarjeta al recibir o retirar', 'Reembolsos y conciliación desde el panel'] },
+  { titulo: 'Tu cocina', items: ['Pantalla para la TV, legible a distancia', 'Control desde la tablet o el celular', 'Pedidos de WhatsApp, teléfono y mostrador en el mismo flujo', 'Avisos al cliente por WhatsApp con un toque'] },
+];
+const publicos = [
+  { titulo: 'Hamburgueserías', texto: 'Puntos de cocción, extras y acompañamientos, con el precio calculado en cada paso.' },
+  { titulo: 'Pizzerías', texto: 'Mitad y mitad, tamaños y gustos. La cocina recibe el detalle completo.' },
+  { titulo: 'Locales con envío propio', texto: 'Zonas por barrio con su costo, pedido mínimo y enlace de seguimiento del cadete.' },
+];
+const planes = [
+  { nombre: 'Esencial', resumen: 'Todo para vender online.', items: ['Tienda con tu marca y tu dominio', 'Mercado Pago, transferencia y pago al recibir', 'Pantalla y control de cocina', 'Panel con menú, zonas, clientes y reportes'] },
+  { nombre: 'Pro', resumen: 'Esencial, más gestión de cobros.', items: ['Todo lo del plan Esencial', 'Reembolsos de Mercado Pago desde el panel'] },
+];
+const preguntas = [
+  { pregunta: '¿Tengo que instalar algo en el local?', respuesta: 'No. Todo funciona en la nube. La cocina usa el navegador de un televisor o de una pantalla, y el control se maneja desde una tablet o un celular.' },
+  { pregunta: '¿Cobran comisión por pedido?', respuesta: 'No. Se abona un monto mensual fijo según el plan. Mercado Pago aplica sus propias comisiones a los cobros que pasan por su plataforma.' },
+  { pregunta: '¿Puedo usar el dominio de mi local?', respuesta: 'Sí. La tienda se publica en tu dominio (por ejemplo, pedidos.tulocal.com.ar) y te indicamos qué registro cargar.' },
+  { pregunta: '¿Quién carga el menú?', respuesta: 'Lo cargamos en conjunto durante la puesta en marcha. Después lo editás vos desde el panel: precios, fotos, stock y aumentos por categoría.' },
+  { pregunta: '¿De quién son los datos de mis clientes?', respuesta: 'Son de tu local. Los ves en el panel, los exportás en CSV y podés borrar los datos de un cliente cuando lo solicite.' },
+  { pregunta: '¿Qué pasa si un pedido no se paga?', respuesta: 'Los pedidos con pago pendiente por más de 30 minutos se cancelan solos y nunca llegan a la cocina.' },
+];
+const preguntasLd = {
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })),
+};
+const { audience, ...servicio } = servicioLd(Astro.site!, { nombre: 'Pedidos online para locales gastronómicos', descripcion, ruta, tipo: 'Tienda web y gestión de pedidos' });
+---
+<Base
+  title="Pedidos online para hamburgueserías y pizzerías"
+  description={descripcion}
+  datos={[
+    migas(Astro.site!, [{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Pedidos online', ruta }]),
+    { ...servicio, audience: { '@type': 'Audience', audienceType: 'Hamburgueserías, pizzerías y locales gastronómicos' } },
+    preguntasLd,
+  ]}
+>
+  <section class="hero">
+    <div class="hero-copy surface-deep">
+      <span class="st-eyebrow">Menú y pedidos online</span>
+      <h1 class="display">Tu local vende online con su propia marca</h1>
+      <p class="hero-lead">
+        Tus clientes piden desde tu web, pagan con Mercado Pago y el pedido llega a la pantalla de tu cocina. Un abono mensual fijo, sin comisión por pedido.
+      </p>
+      <div class="hero-actions">
+        <Button href={demo} size="lg">Agendar demostración</Button>
+        <Button href="#como-funciona" size="lg" variant="inverse">Ver cómo funciona</Button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="celulares">
+        <Image class="celular" src={tienda} width={520} alt="Tienda de ejemplo en un celular: menú de una hamburguesería con precios" loading="eager" fetchpriority="high" />
+        <Image class="celular celular-2" src={producto} width={440} alt="Ficha de un producto con opciones y extras" loading="eager" />
+      </div>
+      <p class="aclaracion">Ejemplo ilustrativo</p>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona">
+    <div class="container proceso-wrap">
+      <div class="section-head proceso-head">
+        <SectionTitle title="Cómo funciona" />
+        <p>Comenzamos con tu menú y tu marca. Desde el primer día, cada pedido sigue el mismo recorrido.</p>
+      </div>
+      <ol class="proceso">
+        {pasos.map((paso, i) => (
+          <li class="revelar">
+            <span class="proceso-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="proceso-cuerpo">
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle title="Todo para vender online" />
+      </div>
+      <div class="grid-cards">
+        {funciones.map((f) => (
+          <Card tone="surface">
+            <h3 class="card-service">{f.titulo}</h3>
+            <FeatureList items={f.items.map((text) => ({ text }))} />
+          </Card>
+        ))}
+      </div>
+      <div class="muestra">
+        <div>
+          <span class="st-eyebrow">Cocina</span>
+          <h3>Cada pedido, ordenado por estado</h3>
+          <p>Nuevos, en preparación, listos y en camino. La pantalla de la TV se actualiza sola y el equipo cambia el estado desde la tablet. Los pedidos de WhatsApp, teléfono y mostrador entran por el mismo flujo.</p>
+        </div>
+        <figure>
+          <Image src={cocina} width={1120} alt="Pantalla de cocina con pedidos en columnas por estado" />
+          <figcaption>Control de cocina, ejemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+      <div class="muestra">
+        <div>
+          <span class="st-eyebrow">Panel</span>
+          <h3>Los números de tu local, todos los días</h3>
+          <p>Pedidos, ventas y ticket promedio del día, productos más vendidos y horas pico. Desde el mismo panel editás el menú, los precios, las zonas y tu equipo.</p>
+        </div>
+        <figure>
+          <Image src={panel} width={1120} alt="Panel del local con pedidos, ventas y ticket promedio del día" />
+          <figcaption>Panel del local, ejemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle title="Pensado para la cocina argentina" />
+        <p>Trabajamos con locales que tienen su clientela y quieren venderle directo, sin intermediarios.</p>
+      </div>
+      <div class="grid-cards">
+        {publicos.map((p) => (
+          <Card tone="surface">
+            <h3 class="card-service">{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </Card>
+        ))}
+      </div>
+      <div class="demo surface-deep">
+        {videoDemo ? (
+          <iframe src={videoDemo} title="Demostración de la plataforma" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        ) : (
+          <>
+            <div>
+              <h2>Te mostramos la plataforma funcionando</h2>
+              <p>En una reunión breve hacemos un pedido real de punta a punta: tienda, cobro, cocina y panel.</p>
+            </div>
+            <Button href={demo} size="lg">Agendar demostración</Button>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="planes">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle title="Un abono mensual fijo" />
+        <p>Sin comisión por pedido. La puesta en marcha incluye la carga del menú, la marca y el dominio. El valor se informa en la propuesta.</p>
+      </div>
+      <div class="grid-cards">
+        {planes.map((p) => (
+          <Card tone="surface">
+            <h3 class="plan-nombre">{p.nombre}</h3>
+            <p>{p.resumen}</p>
+            <FeatureList items={p.items.map((text) => ({ text }))} />
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionTitle title="Preguntas frecuentes" />
+      </div>
+      <div class="faq">
+        {preguntas.map((q) => (
+          <details>
+            <summary>{q.pregunta}</summary>
+            <p>{q.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Contanos cómo trabaja tu local hoy</h2>
+        <p>Con eso te mostramos la plataforma con tu menú y te indicamos qué plan se ajusta mejor.</p>
+        <div class="hero-actions">
+          <Button href={demo} variant="accent" size="lg">Agendar demostración</Button>
+          {whatsapp && <Button href={whatsapp} variant="inverse" size="lg" target="_blank" rel="noopener">Escribinos por WhatsApp</Button>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-visual{position:relative}
+  .celulares{display:flex;align-items:flex-end;justify-content:center;gap:var(--space-5)}
+  .celular{display:block;width:min(260px,58vw);aspect-ratio:1170/1992;object-fit:cover;object-position:top;border:10px solid var(--neutro-950);border-radius:40px;background:var(--neutro-950)}
+  .celular-2{width:210px;transform:translateY(var(--space-6))}
+  @media (max-width:560px),(min-width:900px) and (max-width:1180px){.celular-2{display:none}}
+  .aclaracion{position:absolute;right:var(--space-4);bottom:var(--space-2);font-size:12px;line-height:18px;color:var(--neutro-700)}
+  #como-funciona,#planes{scroll-margin-top:72px}
+  .muestra{display:grid;gap:var(--space-6);align-items:center;margin-top:var(--space-8)}
+  .muestra>div{display:grid;gap:var(--space-3)}
+  .muestra h3{font-size:25px;line-height:32px;color:var(--brand-deep)}
+  .muestra figure{margin:0}
+  .muestra img{display:block;width:100%;border:8px solid var(--neutro-900);border-radius:var(--radius-lg)}
+  .muestra figcaption{margin-top:var(--space-2);font-size:14px;line-height:22px}
+  @media (min-width:900px){
+    .muestra{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+    .muestra:last-child{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+    .muestra:last-child figure{order:-1}
+  }
+  .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);margin-top:var(--space-8);padding:var(--space-7) var(--space-6);border-radius:var(--radius-xl)}
+  .demo h2{font-size:25px;line-height:32px}
+  .demo p{margin-top:var(--space-2);max-width:56ch;color:var(--on-brand-deep-muted)}
+  .demo iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius-md)}
+  .plan-nombre{font-family:var(--font-display);font-size:36px;line-height:40px;font-weight:400;text-transform:uppercase;color:var(--brand-deep)}
+</style>
