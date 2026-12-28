@@ -4,6 +4,7 @@ import SectionTitle from '../components/SectionTitle.astro';
 import Button from '../components/Button.astro';
 import Callout from '../components/Callout.astro';
 import { sitio, formulario } from '../data/sitio';
+import { serviciosAparte } from '../data/areas';
 import { migas } from '../lib/seo';
 import { getPaquetes, getPasosSiguientes } from '../lib/contenido';
 const paquetes = await getPaquetes();
@@ -42,10 +43,15 @@ const canales = [
             <input id="marca" name="marca" type="text" autocomplete="organization" />
           </div>
           <div class="field">
-            <label for="paquete">Paquete de interés</label>
+            <label for="paquete">Servicio de interés</label>
             <select id="paquete" name="paquete">
               <option value="">Todavía no lo sé</option>
-              {paquetes.map((p) => <option value={p.slug}>{p.nombre}</option>)}
+              <optgroup label="Paquetes de contenido y redes">
+                {paquetes.map((p) => <option value={p.slug}>{p.nombre}</option>)}
+              </optgroup>
+              <optgroup label="Otros servicios">
+                {serviciosAparte.map((s) => <option value={s.slug}>{s.nombre}</option>)}
+              </optgroup>
             </select>
           </div>
           <div class="field">

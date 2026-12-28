@@ -1,8 +1,7 @@
 ---
 import { sitio } from '../data/sitio';
-import { getServicios } from '../lib/servicios';
+import { areas, aplicaciones } from '../data/areas';
 import { getPaquetes } from '../lib/contenido';
-const servicios = await getServicios();
 const paquetes = await getPaquetes();
 const year = new Date().getFullYear();
 const contacto = [
@@ -14,17 +13,15 @@ const contacto = [
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <img src="/logos/subtrama-principal-negativo.svg" alt="Subtrama, espacio de marketing digital" width="220" height="88" />
+      <img src="/logos/subtrama-principal-negativo.svg" alt="Subtrama, agencia digital" width="220" height="88" />
     </div>
     <nav aria-label="Paquetes y servicios" class="footer-col">
-      <span class="st-eyebrow">Paquetes</span>
-      <ul>
-        {paquetes.map((p) => <li><a href={`/paquetes/${p.slug}/`}>{p.nombre}</a></li>)}
-      </ul>
-      <span class="st-eyebrow footer-eyebrow-2">Servicios</span>
-      <ul>
-        {servicios.map((s) => <li><a href={`/servicios/${s.slug}/`}>{s.titulo}</a></li>)}
-      </ul>
+      <span class="st-eyebrow">Servicios</span>
+      <ul>{areas.map((a) => <li><a href={`/servicios/#${a.id}`}>{a.nombre}</a></li>)}</ul>
+      <span class="st-eyebrow footer-eyebrow-2">Paquetes</span>
+      <ul>{paquetes.map((p) => <li><a href={`/paquetes/${p.slug}/`}>{p.nombre}</a></li>)}</ul>
+      <span class="st-eyebrow footer-eyebrow-2">Aplicaciones</span>
+      <ul>{aplicaciones.map((a) => <li><a href={a.href}>{a.rubro}</a></li>)}</ul>
     </nav>
     <nav aria-label="Sitio" class="footer-col">
       <span class="st-eyebrow">Sitio</span>
@@ -41,7 +38,7 @@ const contacto = [
     </nav>
   </div>
   <div class="container footer-legal">
-    <small>© {year} Subtrama. Espacio de marketing digital.</small>
+    <small>© {year} Subtrama. Agencia digital.</small>
     <a class="footer-acceso" href="/admin/" rel="nofollow">Acceso al panel</a>
   </div>
 </footer>

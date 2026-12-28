@@ -55,6 +55,9 @@ const marcas = defineCollection({
     visible: z.boolean().default(true),
     logo: z.string().optional(),
     url: z.string().optional(),
+    // Trabajo para mostrar en el inicio: sin imagen, la marca no aparece en la sección Trabajos.
+    trabajo_imagen: z.string().optional(),
+    trabajo_texto: z.string().optional(),
   }),
 });
 
@@ -77,8 +80,8 @@ const adicionales = defineCollection({
 const inicio = defineCollection({
   loader: glob({ pattern: 'inicio.json', base: './src/content/ajustes' }),
   schema: z.object({
-    // "marcas" se conserva solo por compatibilidad: getSeccionesInicio la convierte en "para-quien".
-    secciones: z.array(z.object({ tipo: z.enum(['manifiesto', 'para-quien', 'paquetes', 'como-se-trabaja', 'marcas']) })),
+    // "para-quien" y "paquetes" se conservan solo por compatibilidad: getSeccionesInicio las convierte.
+    secciones: z.array(z.object({ tipo: z.enum(['manifiesto', 'marcas', 'servicios', 'trabajos', 'a-medida', 'como-se-trabaja', 'para-quien', 'paquetes']) })),
     // Frase de marca de la sección Manifiesto: el texto y, opcional, la parte final destacada en terracota.
     manifiesto: z.object({ texto: z.string(), destacado: z.string().optional() }).optional(),
   }),

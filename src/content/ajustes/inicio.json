@@ -1,13 +1,19 @@
 {
   "secciones": [
     {
-      "tipo": "para-quien"
+      "tipo": "marcas"
+    },
+    {
+      "tipo": "servicios"
+    },
+    {
+      "tipo": "trabajos"
+    },
+    {
+      "tipo": "a-medida"
     },
     {
       "tipo": "como-se-trabaja"
-    },
-    {
-      "tipo": "paquetes"
     }
   ],
   "manifiesto": {

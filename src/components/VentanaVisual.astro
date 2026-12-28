@@ -1,0 +1,39 @@
+---
+// Ilustración decorativa de un sistema a medida en el navegador, con la paleta de marca.
+// Es genérica a propósito: en el inicio no se muestra ninguna aplicación en particular.
+interface Props { class?: string }
+const { class: clase } = Astro.props;
+const barras = [58, 84, 70, 112, 96, 138, 122];
+const filas = [{ n: 'Pedido confirmado', c: '#77897F' }, { n: 'Turno reservado', c: '#CC8D73' }, { n: 'Entrega en curso', c: '#F8B271' }];
+---
+<svg class:list={['ventana', clase]} viewBox="0 0 760 500" aria-hidden="true" focusable="false" font-family="Montserrat, sans-serif">
+  <rect x="1.5" y="1.5" width="757" height="497" rx="22" fill="#FFF5E9" stroke="#1E2A23" stroke-width="3" />
+  <path d="M3 46V24A21 21 0 0 1 24 3H736A21 21 0 0 1 757 24V46Z" fill="#1E2A23" />
+  <circle cx="28" cy="25" r="6" fill="#CC8D73" /><circle cx="48" cy="25" r="6" fill="#F8B271" /><circle cx="68" cy="25" r="6" fill="#77897F" />
+  <rect x="96" y="13" width="300" height="24" rx="12" fill="#48574E" /><text x="112" y="30" font-size="13" font-weight="600" fill="#FFF5E9">tuempresa.com.ar</text>
+  <path d="M3 46H170V497H24A21 21 0 0 1 3 476Z" fill="#48574E" />
+  <rect x="18" y="68" width="136" height="38" rx="10" fill="#334139" />
+  {['Inicio', 'Clientes', 'Agenda', 'Ventas', 'Stock'].map((t, i) => <text x="34" y={92 + i * 46} font-size="15" font-weight={i === 0 ? 700 : 500} fill="#FFF5E9">{t}</text>)}
+  {['Ventas', 'Clientes', 'Pendientes'].map((t, i) => (
+    <g transform={`translate(${194 + i * 182} 70)`}>
+      <rect width="166" height="92" rx="14" fill="#FFFFFF" stroke="#EBE4D8" stroke-width="2" />
+      <text x="16" y="30" font-size="13" font-weight="600" fill="#48574E">{t}</text>
+      <rect x="16" y="46" width={[96, 70, 48][i]} height="14" rx="7" fill="#334139" /><rect x="16" y="68" width="60" height="7" rx="3.5" fill={['#77897F', '#CC8D73', '#F8B271'][i]} />
+    </g>
+  ))}
+  <rect x="194" y="180" width="300" height="292" rx="14" fill="#FFFFFF" stroke="#EBE4D8" stroke-width="2" />
+  <text x="212" y="212" font-size="14" font-weight="700" fill="#334139">Esta semana</text>
+  {barras.map((h, i) => <rect x={214 + i * 38} y={444 - h * 1.35} width="24" height={h * 1.35} rx="6" fill={i === 5 ? '#CC8D73' : '#77897F'} />)}
+  <rect x="510" y="180" width="224" height="292" rx="14" fill="#FFFFFF" stroke="#EBE4D8" stroke-width="2" />
+  <text x="528" y="212" font-size="14" font-weight="700" fill="#334139">Actividad</text>
+  {filas.map((f, i) => (
+    <g transform={`translate(528 ${236 + i * 72})`}>
+      <circle cx="14" cy="16" r="14" fill={f.c} /><path d="M8 16l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="40" y="15" font-size="13" font-weight="600" fill="#272524">{f.n}</text><rect x="40" y="24" width={[90, 120, 74][i]} height="7" rx="3.5" fill="#EBE4D8" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .ventana{display:block;width:100%;height:auto}
+</style>

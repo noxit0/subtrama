@@ -1,179 +1,86 @@
 ---
+// Entrada de Servicios: las cinco áreas (src/data/areas.ts). La comparación de paquetes está en /servicios/redes/.
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Card from '../../components/Card.astro';
-import PaqueteCard from '../../components/PaqueteCard.astro';
-import SectionTitle from '../../components/SectionTitle.astro';
 import Button from '../../components/Button.astro';
-import { getServicios, ETAPAS } from '../../lib/servicios';
+import { getPaquetes } from '../../lib/contenido';
+import { getServicios } from '../../lib/servicios';
 import { migas } from '../../lib/seo';
-import { getPaquetes, getCondiciones, getPreguntas } from '../../lib/contenido';
-const servicios = await getServicios();
+import { areas } from '../../data/areas';
+import tienda from '../../assets/pedidos/tienda.png';
 const paquetes = await getPaquetes();
-const cerrados = paquetes.filter((p) => p.tipo === 'cerrado' && p.detalle);
-const cond = await getCondiciones();
-const preguntas = await getPreguntas();
-const faqJson = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })),
-});
-const filas: { label: string; valor: (p: (typeof cerrados)[number]) => string }[] = [
-  { label: 'Piezas de feed', valor: (p) => p.detalle!.piezas },
-  { label: 'Historias', valor: (p) => p.detalle!.historias },
-  { label: 'Jornada de registro', valor: (p) => p.detalle!.jornada },
-  { label: 'Informe y reunión', valor: (p) => p.detalle!.informe },
-  { label: 'Calendarización', valor: (p) => p.detalle!.calendarizacion },
-];
-// Una fila "cambia" cuando no todos los paquetes tienen el mismo valor. Las iguales se atenúan.
-const cambia = (f: (typeof filas)[number]) => new Set(cerrados.map(f.valor)).size > 1;
-// Línea de tiempo de informes: seis meses, con marca en los meses que llevan informe.
-const MESES = 6;
-const conInforme = cerrados.filter((p) => p.informe_meses);
+const servicios = await getServicios();
+const enPaquete = areas.filter((a) => a.etapa);
+const web = areas.find((a) => a.id === 'web')!;
+const ia = areas.find((a) => a.id === 'ia')!;
 ---
 <Base
-  title="Servicios de community manager en redes"
-  description="Paquetes de community manager Esencial, Impulso y A Medida para ordenar, publicar y medir tu contenido en redes, con el detalle de cada servicio."
+  title="Servicios de agencia digital en Olavarría"
+  description="Estrategia y marca, contenido, redes y publicidad, páginas web, sistemas, automatización y agentes de IA. Conocé qué hacemos y cómo se contrata."
   datos={[migas(Astro.site!, [{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Servicios', ruta: '/servicios/' }])]}
 >
-  <section class="section">
+  <section class="banda surface-deep">
     <div class="container">
-      <div class="section-head">
-        <SectionTitle as="h1" title="Servicios" eyebrow="Qué hacemos" />
-        <p>Los servicios de community manager se contratan en paquetes. Elegí el que se ajuste a tu marca o diseñá uno a tu medida junto con nosotros.</p>
+      <span class="st-eyebrow">Servicios</span>
+      <h1 class="titular servicios-titulo">Una sola agencia, <em>de la idea a la herramienta.</em></h1>
+      <nav class="indice" aria-label="En esta página">{areas.map((a) => <a href={`#${a.id}`}>{a.nombre}</a>)}</nav>
+    </div>
+  </section>
+  <section class="container">
+    {enPaquete.map((a) => (
+      <div class="area-det" id={a.id}>
+        <div class="area-cab"><h2 class="titular titular-m">{a.nombre}</h2><p>{a.frase}</p></div>
+        <div>
+          <ul class="mini-paq">
+            {servicios.filter((s) => s.etapa === a.etapa).map((s) => <li><a href={`/servicios/${s.slug}/`}><strong>{s.titulo}</strong><span>{s.resumen}</span></a></li>)}
+            {a.extras.map((e) => <li class="extra"><strong>{e.nombre}</strong><span>{e.texto}</span></li>)}
+          </ul>
+          {a.extras.length > 0 && <p class="modalidad">{a.extras.map((e) => e.nombre).join(' y ')} se cotiza por separado. El resto forma parte de los paquetes.</p>}
+        </div>
       </div>
-      <div class="grid-cards grid-paquetes">
-        {paquetes.map((p, i) => <PaqueteCard paquete={p} indice={i} as="h2" />)}
+    ))}
+  </section>
+  <section class="banda section-alt" id="paquetes">
+    <div class="container">
+      <div class="cab"><h2 class="titular titular-m">Estrategia, contenido y redes <em>en un solo paquete.</em></h2><p>El diagnóstico, el contenido y la gestión de redes trabajan juntos, por eso se contratan en paquetes. El valor se informa en la propuesta.</p></div>
+      <ul class="mini-paq paq-lista">
+        {paquetes.map((p) => <li><a href={`/paquetes/${p.slug}/`}><strong>{p.nombre}</strong><span>{p.detalle?.piezas ?? p.dato_tarjeta}</span></a></li>)}
+      </ul>
+      <div class="hero-actions"><Button href="/servicios/redes/" size="lg">Comparar paquetes</Button></div>
+    </div>
+  </section>
+  <section class="banda surface-deep" id={web.id}>
+    <div class="container app-dest">
+      <div class="app-tx">
+        <h2 class="titular titular-m">{web.nombre}</h2>
+        <p>{web.frase}</p>
+        <ul class="mini-paq">
+          {web.extras.map((e) => <li class="extra"><strong>{e.nombre}</strong><span>{e.texto}</span></li>)}
+          <li class="extra" id="aplicaciones"><strong>Aplicaciones por rubro: gastronomía</strong><span>Tu hamburguesería o pizzería vende desde su propia web, cobra con Mercado Pago y la cocina recibe cada pedido en pantalla.</span></li>
+        </ul>
+        <div class="hero-actions"><Button href="/pedidos-online/" size="lg">Ver la aplicación para gastronomía</Button><Button href="/contacto/?paquete=sistemas" size="lg" variant="inverse">Consultar por otro desarrollo</Button></div>
+      </div>
+      <div class="app-cel"><Image src={tienda} width={580} alt="Tienda de ejemplo en un celular: menú de una hamburguesería con precios" /></div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="area-det" id={ia.id}>
+      <div class="area-cab"><h2 class="titular titular-m">{ia.nombre}</h2><p>{ia.frase}</p></div>
+      <div>
+        <ul class="mini-paq">{ia.extras.map((e) => <li class="extra"><strong>{e.nombre}</strong><span>{e.texto}</span></li>)}</ul>
+        <p class="modalidad">Se cotiza según el alcance, después de la primera reunión.</p>
       </div>
     </div>
   </section>
-
-  <section class="section section-alt">
+  <section class="banda surface-deep cierre">
     <div class="container">
-      <div class="section-head">
-        <SectionTitle title="Comparación de paquetes" />
-        <p>Plazo mínimo de contratación: {cond.plazo_minimo}. El valor se informa en la propuesta.</p>
-      </div>
-      {conInforme.length > 0 && (
-        <div class="informes">
-          <p class="informes-titulo">Informes en los primeros {MESES} meses</p>
-          {conInforme.map((p) => (
-            <div class="informes-fila">
-              <span class="informes-nombre">{p.nombre}</span>
-              <ol class="informes-meses">
-                {Array.from({ length: MESES }, (_, i) => i + 1).map((m) => {
-                  const hay = m % p.informe_meses! === 0;
-                  return (
-                    <li class:list={['mes', { 'mes-informe': hay }]}>
-                      <span class="mes-num">Mes {m}</span>
-                      {hay ? <span class="mes-marca">Informe</span> : <span class="sr-only">sin informe</span>}
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
-        </div>
-      )}
-      <p class="tabla-leyenda">Resaltamos las filas que cambian entre paquetes.</p>
-      <div class="st-table-wrap">
-        <table class="st-table">
-          <caption>Paquetes cerrados</caption>
-          <thead>
-            <tr>
-              <th scope="col">Concepto</th>
-              {cerrados.map((p) => <th scope="col"><a href={`/paquetes/${p.slug}/`}>{p.nombre}</a></th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {filas.map((f) => (
-              <tr class={cambia(f) ? 'fila-cambia' : 'fila-igual'}><th scope="row">{f.label}</th>{cerrados.map((p) => <td>{f.valor(p)}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="tabla-nota">{cond.ajuste}</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <SectionTitle title="Nuestro proceso" />
-        <p>Cada paquete recorre tres etapas. Estos son los servicios que forman cada una.</p>
-      </div>
-      <ol class="etapas">
-        {ETAPAS.map((e, i) => (
-          <li class="etapa">
-            <div class="etapa-head">
-              <span class="st-eyebrow">Etapa {i + 1}</span>
-              <h3 class="etapa-nombre">{e.nombre}</h3>
-              <p>{e.resumen}</p>
-            </div>
-            <div class="etapa-servicios">
-              {servicios.filter((s) => s.etapa === e.id).map((s) => (
-                <a class="card-link" href={`/servicios/${s.slug}/`}>
-                  <Card as="h4" title={s.etiqueta} tone="surface">
-                    <p class="card-service">{s.titulo}</p>
-                    <p>{s.resumen}</p>
-                    <span class="card-more">Ver detalle</span>
-                  </Card>
-                </a>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  {preguntas.length > 0 && (
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <SectionTitle title="Preguntas frecuentes" />
-        </div>
-        <div class="faq">
-          {preguntas.map((q) => (
-            <details>
-              <summary>{q.pregunta}</summary>
-              <p>{q.respuesta}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-      <script type="application/ld+json" set:html={faqJson} />
-    </section>
-  )}
-
-  <section class="section">
-    <div class="container">
-      <div class="cta-band">
-        <h2>¿Por dónde comenzar?</h2>
-        <p>Todos los paquetes comienzan con el Kit de Marca, que incluye el análisis situacional. Contanos qué hacés y dónde estás hoy: te indicamos qué paquete se ajusta mejor.</p>
-        <Button href="/contacto/" variant="accent" size="lg">Agendar reunión</Button>
-      </div>
+      <h2 class="titular titular-m">Contanos qué hacés. <em>Te indicamos por dónde comenzar.</em></h2>
+      <div class="hero-actions"><Button href="/contacto/" size="lg">Agendar reunión</Button></div>
     </div>
   </section>
 </Base>
 
 <style>
-  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .informes{display:grid;gap:var(--space-3);margin-bottom:var(--space-6);padding:var(--space-5);border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--border)}
-  .informes-titulo{margin:0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terracota-700)}
-  .informes-fila{display:grid;gap:var(--space-2);grid-template-columns:110px minmax(0,1fr);align-items:center}
-  .informes-nombre{font-weight:600;color:var(--brand-deep)}
-  .informes-meses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-1)}
-  .mes{display:grid;gap:2px;justify-items:center;padding:var(--space-2) var(--space-1);border-radius:var(--radius-sm);background:var(--surface-alt);font-size:12px;line-height:16px;color:var(--text-muted)}
-  .mes-informe{background:var(--brand-deep);color:var(--on-brand-deep)}
-  .mes-marca{font-weight:700;font-size:11px}
-  @media (max-width:560px){.informes-fila{grid-template-columns:1fr}.informes-meses{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .tabla-leyenda{margin:0 0 var(--space-3);font-size:14px;line-height:22px}
-  .fila-cambia td{background:var(--salvia-50);font-weight:600;color:var(--brand-deep)}
-  .fila-igual td{color:var(--text-muted)}
-  .etapas{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-7) var(--space-5);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
-  .etapa{display:grid;gap:var(--space-5);padding-top:var(--space-4);border-top:2px solid var(--brand-deep)}
-  .etapa-head{display:grid;gap:var(--space-2)}
-  .etapa-head p{margin:0}
-  .etapa-nombre{margin:0;font-family:var(--font-display);font-weight:400;font-size:36px;line-height:40px;text-transform:uppercase;color:var(--brand-deep)}
-  .etapa-servicios{display:grid;gap:var(--space-6)}
+  .servicios-titulo{margin-top:var(--space-4)}
+  .paq-lista{margin:0 0 var(--space-6)}
 </style>

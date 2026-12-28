@@ -110,7 +110,7 @@ collections:
   - name: marcas
     label: Marcas
     label_singular: Marca
-    description: Marcas que se muestran en la sección Para quién trabajamos del inicio. Sin logo, se muestra el nombre en texto. Si ninguna está visible, la sección muestra solo el texto.
+    description: Marcas que se muestran en el inicio. Sin logo, se muestra el nombre en texto. Con una imagen de trabajo, la marca aparece también en la sección Trabajos.
     folder: src/content/marcas
     extension: json
     format: json
@@ -128,6 +128,8 @@ collections:
       - { name: visible, label: Mostrar en la web, widget: boolean, default: true }
       - { name: logo, label: Logo, widget: image, required: false, hint: "PNG o SVG con fondo transparente. Se optimiza solo al publicar." }
       - { name: url, label: Enlace (opcional), widget: string, required: false }
+      - { name: trabajo_imagen, label: Imagen del trabajo, widget: image, required: false, hint: "Foto o pieza real, horizontal y de al menos 1600 px de ancho. Publicar solo con permiso del cliente." }
+      - { name: trabajo_texto, label: Qué hicimos, widget: string, required: false, hint: "Una línea. Ejemplo: Contenido y gestión de redes" }
 
   - name: ajustes
     label: Condiciones
@@ -149,9 +151,11 @@ collections:
                 widget: select
                 options:
                   - { label: Manifiesto (frase de marca), value: manifiesto }
-                  - { label: Para quién trabajamos (con las marcas), value: para-quien }
+                  - { label: Marcas (logos), value: marcas }
+                  - { label: Servicios, value: servicios }
+                  - { label: Trabajos (aparece cuando hay imágenes cargadas), value: trabajos }
+                  - { label: "Aplicaciones, webs y sistemas a medida", value: a-medida }
                   - { label: Cómo trabajamos, value: como-se-trabaja }
-                  - { label: Paquetes, value: paquetes }
           - name: manifiesto
             label: Manifiesto
             widget: object

@@ -6,6 +6,7 @@
 
 import { ASUNTO, confirmacionHtml, confirmacionTexto } from '../../src/lib/correo-confirmacion';
 import { sitio } from '../../src/data/sitio';
+import { nombreInteres } from '../../src/data/areas';
 
 interface Env {
   RESEND_API_KEY?: string;
@@ -95,7 +96,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
     `Nombre: ${nombre}`,
     `Correo: ${email}`,
     `Marca o proyecto: ${marca || '(no indicado)'}`,
-    `Paquete de interés: ${paquete || '(no indicado)'}`,
+    `Servicio de interés: ${(paquete && nombreInteres(paquete)) || '(no indicado)'}`,
     '',
     'Mensaje:',
     mensaje,
@@ -131,7 +132,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   const datosCorreo = {
     nombre,
     marca,
-    paqueteNombre: paquete.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()),
+    paqueteNombre: paquete && nombreInteres(paquete),
     mensaje,
     baseUrl: new URL(request.url).origin,
     whatsapp: sitio.whatsapp,

@@ -1,16 +1,18 @@
 ---
 import Button from './Button.astro';
-import { getPaquetes } from '../lib/contenido';
-const paquetes = await getPaquetes();
+import { areas, aplicaciones } from '../data/areas';
+import { getSeccionesInicio } from '../lib/contenido';
+const conTrabajos = (await getSeccionesInicio()).includes('trabajos');
 const path = Astro.url.pathname;
-const links = [
+const links: { href: string; label: string; sub?: boolean }[] = [
   { href: '/servicios/', label: 'Servicios', sub: true },
+  ...(conTrabajos ? [{ href: '/#trabajos', label: 'Trabajos' }] : []),
   { href: '/nosotros/', label: 'Nosotros' },
   { href: '/contacto/', label: 'Contacto' },
 ];
 const isActive = (href: string) =>
   href === '/servicios/'
-    ? path.startsWith('/servicios/') || path.startsWith('/paquetes/')
+    ? path.startsWith('/servicios/') || path.startsWith('/paquetes/') || path.startsWith('/pedidos-online/')
     : path.startsWith(href);
 ---
 <header class="site-header">
@@ -18,19 +20,24 @@ const isActive = (href: string) =>
     <a href="/" class="brand-link" aria-label="Subtrama, inicio">
       <img src="/logos/subtrama-horizontal-positivo.svg" alt="Subtrama" width="1067" height="134" />
     </a>
+    <Button class="cta-movil" href="/contacto/">Agendar</Button>
     <details class="nav-toggle">
       <summary aria-label="Abrir menú"><span></span><span></span><span></span></summary>
       <nav class="main-nav" aria-label="Navegación principal">
         <ul>
           {links.map((l) => (
             <li class={l.sub ? 'has-sub' : undefined}>
-              <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+              <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}{l.sub && <svg class="flecha" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>
               {l.sub && (
-                <ul class="submenu" aria-label="Paquetes">
-                  {paquetes.map((p) => (
-                    <li><a href={`/paquetes/${p.slug}/`} aria-current={path === `/paquetes/${p.slug}/` ? 'page' : undefined}>{p.nombre}</a></li>
-                  ))}
-                  <li class="submenu-all"><a href="/servicios/">Todos los servicios</a></li>
+                <ul class="submenu" aria-label="Servicios">
+                  {areas.map((a) => <li class="submenu-grupo"><a href={`/servicios/#${a.id}`}>{a.nombre}</a></li>)}
+                  <li class="submenu-all"><a href="/servicios/redes/">Paquetes de contenido y redes</a></li>
+                  <li class="submenu-all submenu-grupo">
+                    <a href="/servicios/#aplicaciones">Aplicaciones</a>
+                    <ul class="submenu-rubros" aria-label="Aplicaciones por rubro">
+                      {aplicaciones.map((a) => <li><a href={a.href} aria-current={path === a.href ? 'page' : undefined}>{a.rubro}</a></li>)}
+                    </ul>
+                  </li>
                 </ul>
               )}
             </li>
