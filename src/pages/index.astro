@@ -324,29 +324,35 @@ const introMin = Math.round((ondaDemora + 0.8 + SOSTEN) * 1000);
     svg.classList.add('listo');
   }
 
-  // Entrada: se cierra con la primera interacción (respetando un mínimo para que la frase se lea)
-  // o sola pasado el máximo. Los tiempos (data-min, data-max) se calculan arriba a partir del ritmo
-  // de la frase. Se muestra una vez por sesión.
+  // Entrada: un clic, un toque, una tecla o la rueda la saltan en el momento. Mover el mouse no la
+  // salta: solo hace que se cierre apenas la frase queda completa (data-min). Sin interacción se
+  // cierra sola (data-max). Los tiempos se calculan arriba a partir del ritmo de la frase.
+  // Se muestra una vez por sesión.
   const intro = document.getElementById('intro');
   if (intro && document.documentElement.classList.contains('intro-activa')) {
     const minimo = Number(intro.dataset.min) || 4000;
     const maximo = Number(intro.dataset.max) || 4500;
     const inicio = performance.now();
+    const escucha = new AbortController();
+    const opciones = { passive: true, signal: escucha.signal };
     let cerrada = false;
     const cerrar = () => {
       if (cerrada) return;
       cerrada = true;
-      const resto = Math.max(0, minimo - (performance.now() - inicio));
-      window.setTimeout(() => {
-        intro.classList.add('intro-sale');
-        document.documentElement.classList.remove('intro-activa');
-        try { sessionStorage.setItem('intro-visto', '1'); } catch (e) {}
-        window.setTimeout(() => { intro.remove(); construir(); }, 900);
-      }, resto);
+      escucha.abort();
+      intro.classList.add('intro-sale');
+      document.documentElement.classList.remove('intro-activa');
+      try { sessionStorage.setItem('intro-visto', '1'); } catch (e) {}
+      window.setTimeout(() => { intro.remove(); construir(); }, 900);
     };
-    ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((t) =>
-      window.addEventListener(t, cerrar, { once: true, passive: true }),
-    );
+    ['pointerdown', 'touchstart', 'wheel'].forEach((t) => window.addEventListener(t, cerrar, opciones));
+    window.addEventListener('keydown', (e) => {
+      // Una tecla modificadora sola (por ejemplo, al cambiar de ventana) no cuenta.
+      if (!['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock'].includes(e.key)) cerrar();
+    }, opciones);
+    window.addEventListener('pointermove', () => {
+      window.setTimeout(cerrar, Math.max(0, minimo - (performance.now() - inicio)));
+    }, { ...opciones, once: true });
     window.setTimeout(cerrar, maximo);
   }
 
