@@ -1,0 +1,10 @@
+{
+  "titulo": "El taller de cerámica",
+  "marca": "juntos-por-vos",
+  "video": "/reels/portada-juntos-por-vos.mp4",
+  "portada": "/src/assets/reels/portada-juntos-por-vos.jpg",
+  "orden": 12,
+  "en_trabajos": false,
+  "en_portada": true,
+  "visible": true
+}

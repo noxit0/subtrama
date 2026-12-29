@@ -1,0 +1,10 @@
+{
+  "titulo": "Rescate de helado",
+  "marca": "bisbela",
+  "video": "/reels/bisbela-rescate-de-helado.mp4",
+  "portada": "/src/assets/reels/bisbela-rescate-de-helado.jpg",
+  "orden": 2,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

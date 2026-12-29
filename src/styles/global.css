@@ -274,8 +274,6 @@ h1,h2,h3,p,ul{margin:0}
 .etiquetas{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2);margin-block:var(--space-2)}
 .etiquetas li{border:1px solid var(--brand-strong);border-radius:var(--radius-pill);padding:4px 12px;font-size:13px;line-height:20px;font-weight:600;color:var(--brand-strong)}
 .ir{font-weight:700;color:var(--terracota-700);text-decoration:underline;text-underline-offset:4px}
-.trabajo{display:grid;gap:var(--space-3);align-content:start}
-.trabajo h3{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:34px;color:var(--brand-deep)}
 .cierre{text-align:left}
 .cierre .hero-actions{margin-top:var(--space-6)}
 .site-footer{margin-top:0;border-top:1px solid rgba(255,245,233,.2)}
@@ -317,8 +315,6 @@ h1,h2,h3,p,ul{margin:0}
   .hero-duo .hero-app{display:block;position:absolute;z-index:1;left:-150px;top:96px;width:430px;transform:rotate(-5deg)}
   .hero-duo .hv-phone{z-index:2}
 }
-.trabajos{display:grid;gap:var(--space-6) var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.trabajo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg)}
 .extra{padding:var(--space-3) 0;border-top:1px solid var(--border);display:grid;gap:2px}
 .surface-deep .extra{border-color:var(--brand)}
 .surface-deep .extra strong{color:var(--on-brand-deep)}

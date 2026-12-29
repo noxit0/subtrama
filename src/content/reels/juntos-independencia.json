@@ -1,0 +1,10 @@
+{
+  "titulo": "Qué es la independencia",
+  "marca": "juntos-por-vos",
+  "video": "/reels/juntos-independencia.mp4",
+  "portada": "/src/assets/reels/juntos-independencia.jpg",
+  "orden": 9,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

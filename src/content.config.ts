@@ -55,9 +55,23 @@ const marcas = defineCollection({
     visible: z.boolean().default(true),
     logo: z.string().optional(),
     url: z.string().optional(),
-    // Trabajo para mostrar en el inicio: sin imagen, la marca no aparece en la sección Trabajos.
-    trabajo_imagen: z.string().optional(),
+    // Línea que acompaña a los reels de la marca en la sección Trabajos.
     trabajo_texto: z.string().optional(),
+  }),
+});
+
+// Reels de clientes: sección Trabajos y teléfono de la portada. El video está en public/reels.
+const reels = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/reels' }),
+  schema: z.object({
+    titulo: z.string(),
+    marca: z.string(),
+    video: z.string(),
+    portada: z.string().optional(),
+    orden: z.number(),
+    en_trabajos: z.boolean().default(true),
+    en_portada: z.boolean().default(false),
+    visible: z.boolean().default(true),
   }),
 });
 
@@ -116,4 +130,4 @@ const contacto = defineCollection({
   schema: z.object({ pasos_siguientes: z.array(z.object({ texto: z.string() })) }),
 });
 
-export const collections = { servicios, paquetes, marcas, condiciones, adicionales, inicio, whatsapp, proceso, preguntas, contacto };
+export const collections = { servicios, paquetes, marcas, reels, condiciones, adicionales, inicio, whatsapp, proceso, preguntas, contacto };

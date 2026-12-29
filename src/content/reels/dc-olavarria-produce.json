@@ -1,0 +1,10 @@
+{
+  "titulo": "Reconocimiento Olavarría Produce",
+  "marca": "dc",
+  "video": "/reels/dc-olavarria-produce.mp4",
+  "portada": "/src/assets/reels/dc-olavarria-produce.jpg",
+  "orden": 6,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

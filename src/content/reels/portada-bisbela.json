@@ -1,0 +1,10 @@
+{
+  "titulo": "El nuevo local, por dentro",
+  "marca": "bisbela",
+  "video": "/reels/portada-bisbela.mp4",
+  "portada": "/src/assets/reels/portada-bisbela.jpg",
+  "orden": 10,
+  "en_trabajos": false,
+  "en_portada": true,
+  "visible": true
+}

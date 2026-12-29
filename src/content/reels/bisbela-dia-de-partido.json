@@ -1,0 +1,10 @@
+{
+  "titulo": "Día de partido",
+  "marca": "bisbela",
+  "video": "/reels/bisbela-dia-de-partido.mp4",
+  "portada": "/src/assets/reels/bisbela-dia-de-partido.jpg",
+  "orden": 3,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

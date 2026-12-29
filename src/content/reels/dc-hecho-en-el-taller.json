@@ -1,0 +1,10 @@
+{
+  "titulo": "Hecho en el taller",
+  "marca": "dc",
+  "video": "/reels/dc-hecho-en-el-taller.mp4",
+  "portada": "/src/assets/reels/dc-hecho-en-el-taller.jpg",
+  "orden": 4,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}
