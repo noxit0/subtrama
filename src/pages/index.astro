@@ -1,17 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import { getSeccionesInicio, getProceso, getTrabajos, getManifiesto } from '../lib/contenido';
+import { getSeccionesInicio, getProceso, getManifiesto } from '../lib/contenido';
+import ReelsMarcas from '../components/ReelsMarcas.astro';
 import Marcas from '../components/Marcas.astro';
 import VentanaVisual from '../components/VentanaVisual.astro';
 import HeroVisual from '../components/HeroVisual.astro';
-import { Image } from 'astro:assets';
 import { sitio } from '../data/sitio';
 import { areas } from '../data/areas';
-const fotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/marcas/*.{png,jpg,jpeg,webp}', { eager: true });
 const secciones = await getSeccionesInicio();
 const proceso = await getProceso();
-const trabajos = await getTrabajos();
 const manifiesto = await getManifiesto();
 const dosDigitos = (n: number) => String(n).padStart(2, '0');
 // Palabras separadas para animarlas una por una (entrada del título y manifiesto).
@@ -167,20 +165,9 @@ const introMin = Math.round((ondaDemora + 0.8 + SOSTEN) * 1000);
           <div class="container">
             <div class="cab">
               <span class="st-eyebrow">Trabajos</span>
-              <h2 class="titular">Marcas con oficio, <em>trabajo a la vista.</em></h2>
+              <h2 class="titular">Contenido real, <em>hecho con cada marca.</em></h2>
             </div>
-            <div class="trabajos">
-              {trabajos.map((m) => {
-                const foto = fotos[m.trabajo_imagen!];
-                return (
-                  <article class="trabajo">
-                    {foto && <Image src={foto.default} width={1120} alt={`Trabajo para ${m.nombre}`} />}
-                    <h3>{m.nombre}</h3>
-                    <p>{m.trabajo_texto ?? m.rubro}</p>
-                  </article>
-                );
-              })}
-            </div>
+            <ReelsMarcas />
           </div>
         </section>
       )}

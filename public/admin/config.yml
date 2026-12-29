@@ -110,7 +110,7 @@ collections:
   - name: marcas
     label: Marcas
     label_singular: Marca
-    description: Marcas que se muestran en el inicio. Sin logo, se muestra el nombre en texto. Con una imagen de trabajo, la marca aparece también en la sección Trabajos.
+    description: Marcas que se muestran en el inicio. Sin logo, se muestra el nombre en texto. Las marcas con reels cargados aparecen también en la sección Trabajos.
     folder: src/content/marcas
     extension: json
     format: json
@@ -128,8 +128,42 @@ collections:
       - { name: visible, label: Mostrar en la web, widget: boolean, default: true }
       - { name: logo, label: Logo, widget: image, required: false, hint: "PNG o SVG con fondo transparente. Se optimiza solo al publicar." }
       - { name: url, label: Enlace (opcional), widget: string, required: false }
-      - { name: trabajo_imagen, label: Imagen del trabajo, widget: image, required: false, hint: "Foto o pieza real, horizontal y de al menos 1600 px de ancho. Publicar solo con permiso del cliente." }
-      - { name: trabajo_texto, label: Qué hicimos, widget: string, required: false, hint: "Una línea. Ejemplo: Contenido y gestión de redes" }
+      - { name: trabajo_texto, label: Qué hicimos, widget: string, required: false, hint: "Una línea que acompaña a los reels de la marca. Ejemplo: Contenido y gestión de redes" }
+
+  - name: reels
+    label: Reels
+    label_singular: Reel
+    description: Videos de clientes que se muestran en Trabajos y en el teléfono de la portada. Publicar solo con permiso del cliente. Sin reels, la sección Trabajos no aparece y el teléfono muestra la animación de ejemplo.
+    folder: src/content/reels
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: titulo
+    summary: "{{fields.orden}}. {{titulo}} ({{marca}})"
+    sortable_fields: [orden, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string, hint: "Corto: qué se ve. Ejemplo: Sabores de verano" }
+      - { name: marca, label: Marca, widget: relation, collection: marcas, value_field: "{{slug}}", display_fields: [nombre], search_fields: [nombre] }
+      - name: video
+        label: Video
+        widget: file
+        accept: video/mp4
+        media_folder: /public/reels
+        public_folder: /reels
+        media_libraries: { default: { config: { max_file_size: 5242880 } } }
+        hint: "MP4 vertical (9:16), de 6 a 15 segundos y hasta 5 MB. Se reproduce sin sonido."
+      - name: portada
+        label: Imagen fija (recomendada)
+        widget: image
+        required: false
+        media_folder: /src/assets/reels
+        public_folder: /src/assets/reels
+        hint: "Captura vertical del video. Se ve antes de que cargue y para quien tiene las animaciones reducidas."
+      - { name: orden, label: Orden, widget: number, value_type: int, min: 1, step: 1 }
+      - { name: en_trabajos, label: Mostrar en la sección Trabajos, widget: boolean, default: true }
+      - { name: en_portada, label: Mostrar en el teléfono de la portada, widget: boolean, default: false, hint: "Se usan los primeros cuatro, según el orden." }
+      - { name: visible, label: Mostrar en la web, widget: boolean, default: true }
 
   - name: ajustes
     label: Condiciones
@@ -153,7 +187,7 @@ collections:
                   - { label: Manifiesto (frase de marca), value: manifiesto }
                   - { label: Marcas (logos), value: marcas }
                   - { label: Servicios, value: servicios }
-                  - { label: Trabajos (aparece cuando hay imágenes cargadas), value: trabajos }
+                  - { label: Trabajos (aparece cuando hay reels cargados), value: trabajos }
                   - { label: "Aplicaciones, webs y sistemas a medida", value: a-medida }
                   - { label: Cómo trabajamos, value: como-se-trabaja }
           - name: manifiesto

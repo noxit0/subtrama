@@ -1,0 +1,10 @@
+{
+  "titulo": "El cepo en acción",
+  "marca": "dc",
+  "video": "/reels/dc-cepo.mp4",
+  "portada": "/src/assets/reels/dc-cepo.jpg",
+  "orden": 5,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

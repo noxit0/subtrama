@@ -1,0 +1,10 @@
+{
+  "titulo": "Nuevo local",
+  "marca": "bisbela",
+  "video": "/reels/bisbela-nuevo-local.mp4",
+  "portada": "/src/assets/reels/bisbela-nuevo-local.jpg",
+  "orden": 1,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

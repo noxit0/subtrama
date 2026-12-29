@@ -1,0 +1,10 @@
+{
+  "titulo": "Listo para entregar",
+  "marca": "juntos-por-vos",
+  "video": "/reels/juntos-listo-para-entregar.mp4",
+  "portada": "/src/assets/reels/juntos-listo-para-entregar.jpg",
+  "orden": 8,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}

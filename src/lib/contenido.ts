@@ -1,4 +1,6 @@
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 export interface Paquete {
   slug: string;
@@ -60,9 +62,33 @@ export async function getSeccionesInicio(): Promise<SeccionInicio[]> {
   return [...new Set(tipos)].filter((t) => t !== 'trabajos' || hayTrabajos);
 }
 
-/** Marcas visibles con una imagen de trabajo cargada. Sin ninguna, la sección y su enlace no se muestran. */
+const portadas = import.meta.glob<{ default: ImageMetadata }>('/src/assets/reels/*.{png,jpg,jpeg,webp}', { eager: true });
+
+/** Reels visibles, en orden, con el nombre de su marca y la imagen fija ya optimizada. */
+export async function getReels() {
+  const marcas = new Map((await getMarcas()).map((m) => [m.slug, m]));
+  const entries = await getCollection('reels');
+  return Promise.all(
+    entries
+      .filter((e) => e.data.visible && marcas.has(e.data.marca))
+      .sort((a, b) => a.data.orden - b.data.orden)
+      .map(async (e) => {
+        const foto = e.data.portada ? portadas[e.data.portada] : undefined;
+        const portadaUrl = foto
+          ? (await getImage({ src: foto.default, width: 540, height: 960, fit: 'cover', format: 'webp' })).src
+          : undefined;
+        return { ...e.data, marcaNombre: marcas.get(e.data.marca)!.nombre, portadaUrl };
+      }),
+  );
+}
+export type ReelPublicado = Awaited<ReturnType<typeof getReels>>[number];
+
+/** Marcas visibles con al menos un reel. Sin ninguna, la sección Trabajos y su enlace no se muestran. */
 export async function getTrabajos() {
-  return (await getMarcas()).filter((m) => m.trabajo_imagen);
+  const reels = await getReels();
+  return (await getMarcas())
+    .map((marca) => ({ marca, reels: reels.filter((r) => r.marca === marca.slug && r.en_trabajos) }))
+    .filter((t) => t.reels.length > 0);
 }
 
 export async function getManifiesto() {

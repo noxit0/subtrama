@@ -1,0 +1,10 @@
+{
+  "titulo": "Equipos a la altura del campo",
+  "marca": "dc",
+  "video": "/reels/portada-dc.mp4",
+  "portada": "/src/assets/reels/portada-dc.jpg",
+  "orden": 11,
+  "en_trabajos": false,
+  "en_portada": true,
+  "visible": true
+}

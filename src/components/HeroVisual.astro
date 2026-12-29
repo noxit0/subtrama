@@ -1,8 +1,13 @@
 ---
 // Animación decorativa de inicio: un teléfono con una publicación que recibe un "me gusta",
 // un nuevo seguidor y una notificación de alcance, sobre las ondas del isotipo que se dibujan al cargar.
-// Solo CSS, sin imágenes ni JavaScript.
+// Si hay reels marcados "Mostrar en la portada" (colección reels), la pantalla los muestra en lugar
+// de la publicación de ejemplo (HeroReels.astro). Sin reels, solo CSS, sin imágenes ni JavaScript.
+import HeroReels from './HeroReels.astro';
+import { getReels } from '../lib/contenido';
+const reels = (await getReels()).filter((r) => r.en_portada).slice(0, 4);
 ---
+<div class="hv-caja">
 <div class="hv" aria-hidden="true">
   <svg class="hv-ondas" viewBox="0 0 1200 528" focusable="false">
     <path pathLength="1" d="M165 158 C 400 80 480 22 598 22 C 720 22 800 80 1040 160" />
@@ -20,6 +25,8 @@
     <div class="hv-screen">
       <div class="hv-notch"></div>
 
+      {reels.length > 0 ? <HeroReels reels={reels} /> : (
+      <>
       <div class="hv-head">
         <span class="hv-avatar"></span>
         <span class="hv-name">tu_marca</span>
@@ -74,18 +81,33 @@
       <div class="hv-lines"><span></span><span></span></div>
 
       <div class="hv-bar"><span></span><span></span><span></span><span></span></div>
+      </>
+      )}
 
       <div class="hv-notif">
         <span class="hv-notif-dot"></span>
         <span class="hv-notif-text">Tu publicación está llegando a más cuentas</span>
       </div>
 
-      <span class="hv-cursor"></span>
+      {reels.length === 0 && <span class="hv-cursor"></span>}
     </div>
   </div>
 </div>
+{reels.length > 0 && (
+  <button type="button" class="hv-pausa" aria-label="Pausar los videos del teléfono" hidden>
+    <svg class="hv-pausa-si" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
+    <svg class="hv-pausa-no" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+  </button>
+)}
+</div>
 
 <style>
+  .hv-caja{position:relative}
+  .hv-pausa{position:absolute;z-index:3;left:calc(50% + 142px);bottom:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--bg);color:var(--brand-deep);cursor:pointer}
+  @media (max-width:400px){.hv-pausa{left:auto;right:-20px}}
+  .hv-pausa[hidden],.hv-pausa-no,.hv-pausa.pausado .hv-pausa-si{display:none}
+  .hv-pausa.pausado .hv-pausa-no{display:block}
+  .hv-pausa:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   .hv{position:relative;display:grid;place-items:center;min-height:540px;--t:4.5s}
   /* Ondas del isotipo detrás del teléfono: el trazo se dibuja una vez al cargar. */
   .hv-ondas{position:absolute;z-index:0;width:125%;max-width:none;left:-12%;bottom:4%;opacity:.55;overflow:visible}

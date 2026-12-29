@@ -1,0 +1,10 @@
+{
+  "titulo": "Regalos para el Día de la Madre",
+  "marca": "juntos-por-vos",
+  "video": "/reels/juntos-dia-de-la-madre.mp4",
+  "portada": "/src/assets/reels/juntos-dia-de-la-madre.jpg",
+  "orden": 7,
+  "en_trabajos": true,
+  "en_portada": false,
+  "visible": true
+}
